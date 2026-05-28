@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>银龄成语闯关赛</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="intro" class="intro-panel">
+        <div class="brand-row">
+          <span>银龄兴趣课堂</span>
+          <strong>5关挑战</strong>
+        </div>
+        <div class="hero-copy">
+          <span class="title-kicker"></span>
+          <h1><span>成语连连看</span><br />赢免费体验课</h1>
+          <p>点击能连通的成语前后半句，全部配对即可过关。</p>
+          <p>通关后生成证书，还能领取兴趣课奖励。</p>
+        </div>
+        <div class="intro-actions">
+          <button id="startBtn" class="primary-button" type="button">开始闯关</button>
+          <button id="ruleBtn" class="ghost-button" type="button">查看规则</button>
+        </div>
+        <div id="rules" class="rules" hidden>
+          <p>每关时间会更短，每关有 1 次提示。分享给好友后，本局额外增加 2 次提示。</p>
+        </div>
+      </section>
+
+      <section id="game" class="game-panel" hidden>
+        <div class="game-brand">
+          <h1>成语连连看</h1>
+          <strong>5关挑战</strong>
+        </div>
+        <header class="topbar" aria-label="游戏状态">
+          <div>
+            <h2 id="levelTitle">第 1 关</h2>
+            <div class="progress" aria-label="关卡进度">
+              <span id="progressFill"></span>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <span>剩余</span>
+              <strong id="remaining">0</strong>
+            </div>
+            <div class="stat">
+              <span>时间</span>
+              <strong id="timer">90</strong>
+            </div>
+            <div class="stat">
+              <span>提示</span>
+              <strong id="hints">1</strong>
+            </div>
+          </div>
+        </header>
+
+        <section class="board-wrap" aria-label="成语连连看棋盘">
+          <svg id="lineLayer" class="line-layer" aria-hidden="true"></svg>
+          <div id="board" class="board"></div>
+          <div id="message" class="message" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="controls" aria-label="游戏操作">
+          <button id="hintBtn" class="tool-button hint-tool" type="button">提示一次<span>消耗1次</span></button>
+          <button id="shareBtn" class="tool-button share-tool" type="button">分享加提示<span>+2次</span></button>
+          <button id="restartBtn" class="tool-button restart-tool" type="button">重新开始</button>
+        </section>
+      </section>
+
+      <section id="certificate" class="certificate-panel" hidden>
+        <div class="page-nav">
+          <button id="backHomeBtn" type="button" aria-label="返回首页"></button>
+          <strong>成语连连看</strong>
+        </div>
+        <div class="certificate-card">
+          <p class="eyebrow dark">银龄成语闯关证书</p>
+          <h2 id="certName">成语达人</h2>
+          <p class="cert-copy">恭喜你成功通过 5 关成语挑战，获得免费兴趣体验课 1 节。</p>
+          <div class="cert-grid">
+            <div>
+              <span>总用时</span>
+              <strong id="certTime">0秒</strong>
+            </div>
+            <div>
+              <span>今日名次</span>
+              <strong id="certRank">第 1 名</strong>
+            </div>
+            <div>
+              <span>获得称号</span>
+              <strong id="certTitle">成语达人</strong>
+            </div>
+          </div>
+        </div>
+        <div class="reward-card">
+          <h3>选择想领取的体验课</h3>
+          <div class="course-grid" id="courseGrid"></div>
+          <form class="lead-form">
+            <input id="phoneInput" type="tel" placeholder="填写手机号，老师联系领奖" inputmode="tel" />
+            <button id="claimBtn" class="primary-button" type="button">领取体验课</button>
+          </form>
+          <p id="claimTip" class="claim-tip" role="status"></p>
+        </div>
+      </section>
+    </main>
+
+    <script src="./game.js"></script>
+  </body>
+</html>
